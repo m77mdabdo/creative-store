@@ -107,7 +107,13 @@
         <th>Item {{ $ar('/ المنتج') }}</th>
         <th class="center" style="width:9%;">Qty<br>{{ $ar('الكمية') }}</th>
         <th class="right" style="width:15%;">Unit price<br>{{ $ar('سعر الوحدة') }}</th>
-        <th class="right" style="width:16%;">Amount<br>{{ $ar('المبلغ') }}</th>
+        <th class="right" style="width:16%;">
+            @if ($pricesIncludeVat ?? false)
+                Amount incl. VAT<br>{{ $ar('المبلغ شامل الضريبة') }}
+            @else
+                Amount<br>{{ $ar('المبلغ') }}
+            @endif
+        </th>
         <th class="right" style="width:15%;">VAT<br>{{ $ar('الضريبة') }}</th>
     </tr>
     @foreach ($lines as $line)
@@ -127,9 +133,15 @@
 
 <table class="box totals">
     <tr>
-        <td>Subtotal</td>
-        <td class="right">{{ $amount($subtotal) }} {{ $currency }}</td>
-        <td class="right">{{ $ar('المجموع') }}</td>
+        @if ($pricesIncludeVat ?? false)
+            <td>Subtotal incl. VAT</td>
+            <td class="right">{{ $amount($subtotal) }} {{ $currency }}</td>
+            <td class="right">{{ $ar('المجموع شامل الضريبة') }}</td>
+        @else
+            <td>Subtotal</td>
+            <td class="right">{{ $amount($subtotal) }} {{ $currency }}</td>
+            <td class="right">{{ $ar('المجموع') }}</td>
+        @endif
     </tr>
     @if ($discount > 0)
         <tr>
@@ -140,7 +152,7 @@
     @endif
     @if ($shipping > 0)
         <tr>
-            <td>Shipping</td>
+            <td>Shipping @if (($shippingVat ?? 0) > 0)<span class="muted">(VAT {{ $amount($shippingVat) }})</span>@endif</td>
             <td class="right">{{ $amount($shipping) }} {{ $currency }}</td>
             <td class="right">{{ $ar('الشحن') }}</td>
         </tr>

@@ -31,7 +31,9 @@ class TaxInvoiceTest extends TestCase
         $this->assertSame(120.0, $invoice['taxable']);
         $this->assertSame(15.0, $invoice['vat']);
         $this->assertSame(135.0, $invoice['total']);
-        $this->assertEqualsWithDelta(15.0, $invoice['lines']->sum('vat'), 0.001);
+        // Lines and shipping together carry exactly the order VAT.
+        $this->assertGreaterThan(0, $invoice['shippingVat']);
+        $this->assertEqualsWithDelta(15.0, $invoice['lines']->sum('vat') + $invoice['shippingVat'], 0.001);
 
         $fields = ZatcaQr::decode($invoice['qrPayload']);
         $this->assertSame(config('store.legal.vat_number'), $fields[2]);

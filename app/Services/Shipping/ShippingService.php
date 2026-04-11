@@ -4,6 +4,7 @@ namespace App\Services\Shipping;
 
 use App\Models\Address;
 use App\Models\ShippingRate;
+use App\Support\Pricing\Vat;
 use App\Support\Shipping\DeliveryPromise;
 
 class ShippingService
@@ -187,17 +188,12 @@ private function normalizeCity(?string $city): ?string
      */
     public function orderTotalsFromCartSummary(array $cartSummary, float $shippingFee): array
     {
-        $subtotal = round((float) ($cartSummary['subtotal'] ?? 0), 2);
-        $discount = round(min((float) ($cartSummary['discount'] ?? 0), $subtotal), 2);
-        $taxTotal = round((float) ($cartSummary['tax_total'] ?? 0), 2);
-        $shippingFee = round($shippingFee, 2);
-
-        return [
-            'subtotal'     => $subtotal,
-            'discount'     => $discount,
-            'shipping_fee' => $shippingFee,
-            'tax_total'    => $taxTotal,
-            'total'        => round($subtotal - $discount + $taxTotal + $shippingFee, 2),
-        ];
+        // VAT covers the shipping fee too, so it is worked out again here
+        // rather than reused from the cart page.
+        return Vat::totals(
+            (float) ($cartSummary['subtotal'] ?? 0),
+            (float) ($cartSummary['discount'] ?? 0),
+            $shippingFee,
+        );
     }
 }

@@ -12,6 +12,7 @@ use App\Models\ShippingMethod;
 use App\Models\ShippingRate;
 use App\Models\ShippingZone;
 use App\Models\User;
+use App\Support\Pricing\Vat;
 
 /**
  * Small, deterministic shop fixtures for feature tests.
@@ -103,20 +104,12 @@ trait BuildsShop
     }
 
     /**
-     * Totals as the cart and shipping steps compute them (VAT 15% on goods).
+     * Totals as the cart and shipping steps compute them (prices include 15% VAT,
+     * which also applies to shipping).
      */
     protected function totals(float $subtotal, float $discount = 0, float $shipping = 20): array
     {
-        $net = round($subtotal - $discount, 2);
-        $vat = round($net * 0.15, 2);
-
-        return [
-            'subtotal'     => $subtotal,
-            'discount'     => $discount,
-            'shipping_fee' => $shipping,
-            'tax_total'    => $vat,
-            'total'        => round($net + $vat + $shipping, 2),
-        ];
+        return Vat::totals($subtotal, $discount, $shipping);
     }
 
     protected function paidOrderFor(User $user, float $total = 135, float $vat = 15): Order

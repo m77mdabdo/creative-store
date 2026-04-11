@@ -26,8 +26,8 @@ class PlaceOrderTotalsTest extends TestCase
         );
 
         $this->assertSame('0.00', (string) $order->discount);
-        $this->assertSame('15.00', (string) $order->tax_total);
-        $this->assertSame('135.00', (string) $order->total);
+        $this->assertSame('15.65', (string) $order->tax_total);
+        $this->assertSame('120.00', (string) $order->total);
     }
 
     public function test_tax_is_worked_out_again_instead_of_taken_from_the_session(): void
@@ -43,7 +43,7 @@ class PlaceOrderTotalsTest extends TestCase
             [$this->cartLine($product, $variant)], $totals, null,
         );
 
-        $this->assertSame('15.00', (string) $order->tax_total);
+        $this->assertSame('15.65', (string) $order->tax_total);
     }
 
     public function test_the_delivery_fee_is_priced_again_for_the_address_being_used(): void
@@ -75,7 +75,7 @@ class PlaceOrderTotalsTest extends TestCase
 
         $order = Order::query()->sole();
         $this->assertSame('45.00', (string) $order->shipping_fee);
-        $this->assertSame('160.00', (string) $order->total);
+        $this->assertSame('145.00', (string) $order->total);
     }
 
     public function test_an_order_cannot_use_a_different_address_than_the_one_priced(): void

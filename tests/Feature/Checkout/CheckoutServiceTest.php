@@ -40,8 +40,9 @@ class CheckoutServiceTest extends TestCase
 
         $this->assertSame('pending', $order->status);
         $this->assertSame('200.00', (string) $order->subtotal);
-        $this->assertSame('30.00', (string) $order->tax_total);
-        $this->assertSame('250.00', (string) $order->total);
+        // 200 goods + 20 shipping, VAT included: 220 * 15 / 115 = 28.70
+        $this->assertSame('28.70', (string) $order->tax_total);
+        $this->assertSame('220.00', (string) $order->total);
         $this->assertSame(3, $variant->fresh()->stock);
         $this->assertCount(1, $order->items);
         $this->assertNotNull($order->addressSnapshot);

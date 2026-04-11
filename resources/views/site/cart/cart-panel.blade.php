@@ -363,18 +363,20 @@
                             </div>
                         @endif
 
-                        <div class="flex-w flex-t p-b-16">
-                            <div class="size-208">
-                                <span class="stext-110 cl2">{{ __('site.net_total') }}</span>
+                        @unless (\App\Support\Pricing\Vat::pricesIncludeVat())
+                            <div class="flex-w flex-t p-b-16">
+                                <div class="size-208">
+                                    <span class="stext-110 cl2">{{ __('site.net_total') }}</span>
+                                </div>
+                                <div class="size-209">
+                                    <span class="mtext-110 cl2">{{ money($netTotal, $currency) }}</span>
+                                </div>
                             </div>
-                            <div class="size-209">
-                                <span class="mtext-110 cl2">{{ money($netTotal, $currency) }}</span>
-                            </div>
-                        </div>
+                        @endunless
 
                         <div class="flex-w flex-t p-b-16">
                             <div class="size-208">
-                                <span class="stext-110 cl2">{{ __('site.vat') }} (15%)</span>
+                                <span class="stext-110 cl2">{{ \App\Support\Pricing\Vat::label() }}</span>
                             </div>
                             <div class="size-209">
                                 <span class="mtext-110 cl2">{{ money($vatValue, $currency) }}</span>

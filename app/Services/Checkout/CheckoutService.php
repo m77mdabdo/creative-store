@@ -14,6 +14,7 @@ use App\Models\ProductVariant;
 use App\Models\ShippingRate;
 use App\Models\User;
 use App\Services\Coupons\CouponRedemptionService;
+use App\Support\Pricing\Vat;
 use App\Support\Shipping\DeliveryPromise;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -24,7 +25,6 @@ class CheckoutService
 
     private const PRICE_TOLERANCE = 0.01;
 
-    private const VAT_RATE = 0.15;
 
     public function __construct(
         private readonly CouponRedemptionService $coupons,
@@ -69,10 +69,15 @@ class CheckoutService
             // redeemed on this order, and tax is worked out again from the
             // final amounts instead of being taken from the session.
             $redeemed = round(array_sum(array_map('floatval', $couponDiscounts)), 2);
-            $discount = round(max(0, min((float) ($totals['discount'] ?? 0), $redeemed, $subtotal)), 2);
-            $shippingFee = round(max(0, (float) ($totals['shipping_fee'] ?? 0)), 2);
-            $taxTotal = round(($subtotal - $discount) * self::VAT_RATE, 2);
-            $total = round($subtotal - $discount + $taxTotal + $shippingFee, 2);
+            $amounts = Vat::totals(
+                $subtotal,
+                min((float) ($totals['discount'] ?? 0), $redeemed),
+                (float) ($totals['shipping_fee'] ?? 0),
+            );
+            $discount = $amounts['discount'];
+            $shippingFee = $amounts['shipping_fee'];
+            $taxTotal = $amounts['tax_total'];
+            $total = $amounts['total'];
 
             $promise = DeliveryPromise::make($rate->eta_min_days, $rate->eta_max_days);
 

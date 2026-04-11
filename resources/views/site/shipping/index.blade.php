@@ -160,7 +160,7 @@
 
                     <div class="flex-w flex-t p-b-13">
                         <div class="size-208">
-                            <span class="stext-110 cl2">{{ __('site.vat') }}:</span>
+                            <span class="stext-110 cl2">{{ \App\Support\Pricing\Vat::label() }}:</span>
                         </div>
                         <div class="size-209">
                             <span class="mtext-110 cl2" id="summary-tax">

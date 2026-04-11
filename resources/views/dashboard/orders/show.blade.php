@@ -515,7 +515,7 @@
                                                 <td class="text-right">{{ number_format((float) $order->shipping_fee, 2) }} {{ $currency }}</td>
                                             </tr>
                                             <tr>
-                                                <th>{{ __('VAT') }}</th>
+                                                <th>{{ \App\Support\Pricing\Vat::label() }}</th>
                                                 <td class="text-right">{{ number_format((float) $order->tax_total, 2) }} {{ $currency }}</td>
                                             </tr>
                                             <tr class="total-row">

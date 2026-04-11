@@ -119,6 +119,10 @@
                         {{ money((float) $productPrice, $productCurrency) }}
                     </span>
 
+                    @if (\App\Support\Pricing\Vat::pricesIncludeVat())
+                        <small class="product-vat-note d-block stext-102 cl6">{{ __('site.prices_include_vat') }}</small>
+                    @endif
+
                     <div class="product-meta">
                         <div class="stext-102 cl3">
                             {{ __('site.sku') }}:

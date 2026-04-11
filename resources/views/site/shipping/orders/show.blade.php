@@ -413,7 +413,7 @@
                                     </tr>
 
                                     <tr>
-                                        <th>{{ __('site.vat') }}</th>
+                                        <th>{{ \App\Support\Pricing\Vat::label() }}</th>
                                         <td class="text-right">{{ money((float) $order->tax_total, $currency) }}</td>
                                     </tr>
 

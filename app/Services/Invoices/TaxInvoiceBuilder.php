@@ -3,6 +3,7 @@
 namespace App\Services\Invoices;
 
 use App\Models\Order;
+use App\Support\Pricing\Vat;
 use App\Support\Zatca\ZatcaQr;
 use BaconQrCode\Renderer\Image\SvgImageBackEnd;
 use BaconQrCode\Renderer\ImageRenderer;
@@ -30,17 +31,20 @@ class TaxInvoiceBuilder
         $taxable = round($total - $vat, 2);
         $vatRate = $taxable > 0 ? round($vat / $taxable, 4) : (float) $legal['vat_rate'];
 
-        // Spread the order VAT across lines by their share of the subtotal;
-        // the last line takes the rounding remainder so lines add up exactly.
+        // Shipping carries its own VAT; the rest is spread across the lines by
+        // their share of the subtotal, and the last line takes the rounding
+        // remainder so the lines and shipping add up to the order VAT exactly.
+        $shippingVat = min(Vat::of((float) $order->shipping_fee), $vat);
+        $goodsVat = round($vat - $shippingVat, 2);
         $subtotal = max((float) $order->subtotal, 0.01);
         $items = $order->items->values();
         $assigned = 0.0;
 
-        $lines = $items->map(function ($item, $index) use ($items, $subtotal, $vat, &$assigned) {
+        $lines = $items->map(function ($item, $index) use ($items, $subtotal, $goodsVat, &$assigned) {
             $gross = round((float) $item->line_total, 2);
             $lineVat = $index === $items->count() - 1
-                ? round($vat - $assigned, 2)
-                : round($vat * $gross / $subtotal, 2);
+                ? round($goodsVat - $assigned, 2)
+                : round($goodsVat * $gross / $subtotal, 2);
             $assigned += $lineVat;
 
             return (object) [
@@ -77,6 +81,8 @@ class TaxInvoiceBuilder
             'subtotal'  => round((float) $order->subtotal, 2),
             'discount'  => round((float) $order->discount, 2),
             'shipping'  => round((float) $order->shipping_fee, 2),
+            'shippingVat' => $shippingVat,
+            'pricesIncludeVat' => Vat::pricesIncludeVat(),
             'taxable'   => $taxable,
             'vat'       => $vat,
             'vatRate'   => $vatRate,

@@ -6,11 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Coupon;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Support\Pricing\Vat;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
-    private const VAT_RATE = 0.15;
     private const MAX_QTY_PER_ITEM = 20;
 
     public function index()
@@ -41,8 +41,9 @@ class CartController extends Controller
         $discount = round(min($productDiscount + $cartDiscount, $subtotal), 2);
 
         $netTotal = round($subtotal - $discount, 2);
-        $vatValue = round($netTotal * self::VAT_RATE, 2);
-        $grandTotal = round($netTotal + $vatValue, 2);
+        $totals = Vat::totals($subtotal, $discount);
+        $vatValue = $totals['tax_total'];
+        $grandTotal = $totals['total'];
 
         session([
             'cart_summary' => [

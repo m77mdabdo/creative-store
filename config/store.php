@@ -8,6 +8,11 @@ return [
     // Shown in the top bar; keep it equal to the free-shipping threshold of your shipping rates.
     'free_shipping_threshold' => (int) env('STORE_FREE_SHIPPING_THRESHOLD', 300),
 
+    // Saudi consumer prices must be shown VAT-inclusive: product prices and
+    // shipping fees entered in the dashboard already contain the 15% VAT.
+    // Set to false only if your prices are entered before VAT.
+    'prices_include_vat' => (bool) env('STORE_PRICES_INCLUDE_VAT', true),
+
     /*
     | Legal seller details printed on tax invoices and policy pages.
     | The defaults are ZATCA-format demo values: replace them with the
