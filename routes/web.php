@@ -238,7 +238,8 @@ Route::group([
             ->name('coupon.preview');
     });
 
-    Route::get('/cart/view', fn () => view('site.cart.cart-panel'))->name('cart.view');
+    // Old link of the side cart; the cart page itself is cart.index.
+    Route::get('/cart/view', fn () => redirect()->route('cart.index', status: 301))->name('cart.view');
 
     Route::get('/cart/recover/{token}', [CartRecoveryController::class, 'recover'])
         ->name('cart.recover');
