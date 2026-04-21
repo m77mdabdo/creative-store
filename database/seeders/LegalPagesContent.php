@@ -18,15 +18,36 @@ final class LegalPagesContent
             '{cr}'         => $legal['cr_number'],
             '{address_ar}' => $legal['address_ar'],
             '{address_en}' => $legal['address_en'],
-            '{email}'      => config('store.support_email') ?: 'support@creativestore.test',
-            '{phone}'      => config('store.support_phone') ?: '+966 11 000 0000',
             '{date}'       => now()->translatedFormat('Y-m-d'),
         ];
 
-        return array_map(
-            fn (array $locales) => array_map(fn (array $page) => [$page[0], strtr($page[1], $tokens)], $locales),
-            self::raw(),
-        );
+        $pages = [];
+
+        foreach (self::raw() as $slug => $locales) {
+            foreach ($locales as $locale => [$title, $body]) {
+                $pages[$slug][$locale] = [$title, strtr($body, self::contactTokens($locale) + $tokens)];
+            }
+        }
+
+        return $pages;
+    }
+
+    /**
+     * Contact details from STORE_SUPPORT_EMAIL / STORE_SUPPORT_PHONE. When
+     * they are not set the text points to the contact page instead of
+     * printing an address that does not exist.
+     */
+    private static function contactTokens(string $locale): array
+    {
+        $email = config('store.support_email');
+        $phone = config('store.support_phone');
+        $contactPage = rtrim((string) config('app.url'), '/') . '/' . $locale . '/contact';
+
+        return [
+            ' — {phone}' => $phone ? ' — ' . $phone : '',
+            '{email}'    => $email ?: ($locale === 'ar' ? 'نموذج التواصل: ' . $contactPage : 'the form at ' . $contactPage),
+            '{phone}'    => $phone ?: '',
+        ];
     }
 
     private static function raw(): array

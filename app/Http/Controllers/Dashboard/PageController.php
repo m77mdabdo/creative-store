@@ -284,22 +284,22 @@ class PageController extends Controller
 
         $data['image_1_ar'] = $this->pageImageService->upload(
             $request->file('image_1_ar_file'),
-            $existingAr['image_1'] ?? ($data['image_1_ar'] ?? 'images/about-01.jpg')
+            $existingAr['image_1'] ?? ($data['image_1_ar'] ?? PageImageService::DEFAULT_IMAGES['image_1'])
         );
 
         $data['image_2_ar'] = $this->pageImageService->upload(
             $request->file('image_2_ar_file'),
-            $existingAr['image_2'] ?? ($data['image_2_ar'] ?? 'images/about-02.jpg')
+            $existingAr['image_2'] ?? ($data['image_2_ar'] ?? PageImageService::DEFAULT_IMAGES['image_2'])
         );
 
         $data['image_1_en'] = $this->pageImageService->upload(
             $request->file('image_1_en_file'),
-            $existingEn['image_1'] ?? ($data['image_1_en'] ?? 'images/about-01.jpg')
+            $existingEn['image_1'] ?? ($data['image_1_en'] ?? PageImageService::DEFAULT_IMAGES['image_1'])
         );
 
         $data['image_2_en'] = $this->pageImageService->upload(
             $request->file('image_2_en_file'),
-            $existingEn['image_2'] ?? ($data['image_2_en'] ?? 'images/about-02.jpg')
+            $existingEn['image_2'] ?? ($data['image_2_en'] ?? PageImageService::DEFAULT_IMAGES['image_2'])
         );
 
         return [

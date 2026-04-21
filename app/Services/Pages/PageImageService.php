@@ -29,14 +29,24 @@ class PageImageService
         }
     }
 
-    public function publicUrl(?string $path): string
+    /** Default pictures bundled with the theme. */
+    public const DEFAULT_IMAGES = [
+        'image_1' => 'cozastore/images/about-01.jpg',
+        'image_2' => 'cozastore/images/about-02.jpg',
+    ];
+
+    public function publicUrl(?string $path, string $fallback = self::DEFAULT_IMAGES['image_1']): string
     {
-        if (! $path) {
-            return asset('images/about-01.jpg');
-        }
+        $path = $path ?: $fallback;
 
         if ($this->isExternalUrl($path)) {
             return $path;
+        }
+
+        // Older content saved theme pictures as "images/...", which do not
+        // exist; they live under public/cozastore/images.
+        if (str_starts_with($path, 'images/')) {
+            $path = 'cozastore/' . $path;
         }
 
         if ($this->isAssetPath($path)) {
@@ -53,7 +63,7 @@ class PageImageService
 
     private function isAssetPath(string $path): bool
     {
-        return str_starts_with($path, 'images/');
+        return str_starts_with($path, 'cozastore/') || str_starts_with($path, 'images/');
     }
 
     /**

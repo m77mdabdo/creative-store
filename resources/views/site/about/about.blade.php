@@ -4,24 +4,15 @@
 
 @section('content')
 @php
-    use Illuminate\Support\Facades\Storage;
-
-    $image1 = $content['image_1'] ?? 'images/about-01.jpg';
-    $image2 = $content['image_2'] ?? 'images/about-02.jpg';
-
-    $image1Url = str_starts_with($image1, 'images/')
-        ? asset($image1)
-        : media_url($image1);
-
-    $image2Url = str_starts_with($image2, 'images/')
-        ? asset($image2)
-        : media_url($image2);
+    $pageImages = app(\App\Services\Pages\PageImageService::class);
+    $image1Url = $pageImages->publicUrl($content['image_1'] ?? null, $pageImages::DEFAULT_IMAGES['image_1']);
+    $image2Url = $pageImages->publicUrl($content['image_2'] ?? null, $pageImages::DEFAULT_IMAGES['image_2']);
 @endphp
 
-<section class="bg-img1 txt-center p-lr-15 p-tb-92" style="background-image: url('{{ asset('images/bg-01.jpg') }}');">
-    <h2 class="ltext-105 cl0 txt-center">
-        {{ $content['hero_title'] ?? $pageTitle ?? 'About' }}
-    </h2>
+<section class="bg-img1 txt-center p-lr-15 p-tb-92" style="background-image: url('{{ asset('cozastore/images/bg-01.jpg') }}');">
+    <h1 class="ltext-105 cl0 txt-center">
+        {{ $content['hero_title'] ?? $pageTitle ?? __('site.about') }}
+    </h1>
 </section>
 
 <section class="bg0 p-t-75 p-b-120">

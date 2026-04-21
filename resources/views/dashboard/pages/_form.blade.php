@@ -14,15 +14,18 @@
     $contactAr = $contactAr ?? [];
     $contactEn = $contactEn ?? [];
 
-    $arImage1 = old('image_1_ar', $aboutAr['image_1'] ?? 'images/about-01.jpg');
-    $arImage2 = old('image_2_ar', $aboutAr['image_2'] ?? 'images/about-02.jpg');
-    $enImage1 = old('image_1_en', $aboutEn['image_1'] ?? 'images/about-01.jpg');
-    $enImage2 = old('image_2_en', $aboutEn['image_2'] ?? 'images/about-02.jpg');
+    $pageImages = app(\App\Services\Pages\PageImageService::class);
+    $defaultImages = $pageImages::DEFAULT_IMAGES;
 
-    $arImage1Url = $arImage1 ? (str_starts_with($arImage1, 'images/') ? asset($arImage1) : asset('storage/' . ltrim($arImage1, '/'))) : null;
-    $arImage2Url = $arImage2 ? (str_starts_with($arImage2, 'images/') ? asset($arImage2) : asset('storage/' . ltrim($arImage2, '/'))) : null;
-    $enImage1Url = $enImage1 ? (str_starts_with($enImage1, 'images/') ? asset($enImage1) : asset('storage/' . ltrim($enImage1, '/'))) : null;
-    $enImage2Url = $enImage2 ? (str_starts_with($enImage2, 'images/') ? asset($enImage2) : asset('storage/' . ltrim($enImage2, '/'))) : null;
+    $arImage1 = old('image_1_ar', $aboutAr['image_1'] ?? $defaultImages['image_1']);
+    $arImage2 = old('image_2_ar', $aboutAr['image_2'] ?? $defaultImages['image_2']);
+    $enImage1 = old('image_1_en', $aboutEn['image_1'] ?? $defaultImages['image_1']);
+    $enImage2 = old('image_2_en', $aboutEn['image_2'] ?? $defaultImages['image_2']);
+
+    $arImage1Url = $pageImages->publicUrl($arImage1, $defaultImages['image_1']);
+    $arImage2Url = $pageImages->publicUrl($arImage2, $defaultImages['image_2']);
+    $enImage1Url = $pageImages->publicUrl($enImage1, $defaultImages['image_1']);
+    $enImage2Url = $pageImages->publicUrl($enImage2, $defaultImages['image_2']);
 @endphp
 
 <div class="card card-primary">
