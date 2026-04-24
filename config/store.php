@@ -26,6 +26,10 @@ return [
         'address_ar' => env('STORE_ADDRESS_AR') ?: 'طريق الملك فهد، حي العليا، الرياض 12214، المملكة العربية السعودية',
         'address_en' => env('STORE_ADDRESS_EN') ?: 'King Fahd Road, Al Olaya, Riyadh 12214, Saudi Arabia',
         'vat_rate'   => (float) (env('STORE_VAT_RATE') ?: 0.15),
+        // True once the registered names and address come from .env
+        // (php artisan app:preflight refuses to go live without them).
+        'configured' => filled(env('STORE_LEGAL_NAME_AR')) && filled(env('STORE_LEGAL_NAME_EN'))
+            && filled(env('STORE_ADDRESS_AR')) && filled(env('STORE_ADDRESS_EN')),
     ],
 
     /*
