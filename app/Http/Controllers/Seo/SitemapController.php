@@ -60,6 +60,8 @@ class SitemapController extends Controller
         Page::query()->where('is_active', true)->whereNotIn('slug', ['home', 'about', 'contact'])->select(['slug', 'updated_at'])
             ->each(fn ($page) => $add('/pages/' . $page->slug, $page->updated_at, '0.3'));
 
-        return view('seo.sitemap', ['entries' => $entries])->render();
+        // The XML declaration is added here, not in the Blade file: "<?xml"
+        // in a template is read as PHP on servers with short_open_tag on.
+        return '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . view('seo.sitemap', ['entries' => $entries])->render();
     }
 }
