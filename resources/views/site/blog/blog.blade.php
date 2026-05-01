@@ -9,9 +9,9 @@
 <section class="blog-hero bg-img1 txt-center p-lr-15 p-tb-92"
          style="background-image: url('{{ asset('cozastore/images/bg-02.jpg') }}');">
     <div class="container">
-        <h2 class="blog-hero-title">
+        <h1 class="blog-hero-title">
             {{ __('site.blog') }}
-        </h2>
+        </h1>
         <p class="blog-hero-subtitle">
             {{ __('site.continue_reading') }}
         </p>

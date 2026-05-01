@@ -40,11 +40,17 @@ class ProductController extends Controller
             ->whereNull('parent_id')
             ->where('is_active', true)
             ->with(['translations' => function ($q) use ($locale, $fallback) {
-                $q->select(['id', 'category_id', 'locale', 'name'])
+                $q->select(['id', 'category_id', 'locale', 'name', 'description'])
                     ->whereIn('locale', [$locale, $fallback]);
             }])
             ->orderBy('sort_order')
             ->get();
+
+        // The category being browsed gives the page its own title, heading,
+        // description and canonical address, so each one can rank on its own.
+        $currentCategory = filled($request->query('category'))
+            ? $categories->firstWhere('slug', (string) $request->query('category'))
+            : null;
 
         $attrs = Attribute::query()
             ->select(['id', 'slug'])
@@ -170,17 +176,24 @@ class ProductController extends Controller
                 ->all();
         }
 
-        $priceRanges = [
-            ['label' => 'All', 'min' => null, 'max' => null],
-            ['label' => '$0.00 - $50.00', 'min' => 0, 'max' => 50],
-            ['label' => '$50.00 - $100.00', 'min' => 50, 'max' => 100],
-            ['label' => '$100.00 - $150.00', 'min' => 100, 'max' => 150],
-            ['label' => '$150.00 - $200.00', 'min' => 150, 'max' => 200],
-            ['label' => '$200.00+', 'min' => 200, 'max' => null],
-        ];
+        // Bands in riyals that match the catalogue (pieces from about 80 to
+        // 2,000 SAR); the labels follow the page language and currency.
+        $currencyLabel = __('SAR');
+        $priceRanges = collect([[null, null], [0, 100], [100, 250], [250, 500], [500, 1000], [1000, null]])
+            ->map(fn (array $band) => [
+                'min'   => $band[0],
+                'max'   => $band[1],
+                'label' => match (true) {
+                    $band[0] === null => __('site.all'),
+                    $band[1] === null => __('site.price_from', ['amount' => number_format($band[0]), 'currency' => $currencyLabel]),
+                    default           => number_format($band[0]) . ' – ' . number_format($band[1]) . ' ' . $currencyLabel,
+                },
+            ])
+            ->all();
 
         return view('site.product.product', compact(
             'categories',
+            'currentCategory',
             'products',
             'colorValues',
             'tagValues',

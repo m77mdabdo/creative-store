@@ -1,7 +1,26 @@
 @extends('site.app.layout')
 
-@section('title', __('site.shop'))
-@section('meta_description', __('site.seo_description'))
+@php
+    $categoryName = $currentCategory?->name;
+    $listingPage = (int) request()->query('page', 1);
+    // Category pages are their own landing pages; searches and filter
+    // combinations are not, so they stay out of the index.
+    $listingFiltered = collect(['q', 'min', 'max', 'color', 'tag', 'sort'])->contains(fn ($key) => filled(request()->query($key)))
+        || (filled(request()->query('category')) && ! $currentCategory);
+    $listingCanonical = url()->current() . (($query = http_build_query(array_filter([
+        'category' => $currentCategory?->slug,
+        'page'     => $listingPage > 1 ? $listingPage : null,
+    ]))) ? '?' . $query : '');
+@endphp
+
+@section('title', $categoryName ? __('site.category_page_title', ['category' => $categoryName]) : __('site.shop'))
+@section('meta_description', $categoryName
+    ? ($currentCategory->description ?: __('site.category_page_description', ['category' => $categoryName]))
+    : __('site.shop_page_description'))
+@section('canonical', $listingCanonical)
+@if ($listingFiltered)
+    @section('noindex', '1')
+@endif
 
 @section('content')
 
@@ -15,9 +34,9 @@
     <div class="container">
 
         <div class="products-heading">
-            <h3 class="ltext-103">
-                {{ __('site.product_overview') }}
-            </h3>
+            <h1 class="ltext-103">
+                {{ $categoryName ?? __('site.shop') }}
+            </h1>
             <p class="products-subtitle">
                 {{ __('site.search_products') }}
             </p>

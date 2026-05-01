@@ -196,6 +196,7 @@ table th { text-align: start; }
     }
 
     /* Hero page titles scale with the screen */
+    .bg-img1 h1,
     .bg-img1 h2,
     .blog-hero-title {
         font-size: clamp(26px, 7.5vw, 34px) !important;

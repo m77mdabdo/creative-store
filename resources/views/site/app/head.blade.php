@@ -6,10 +6,20 @@
     $seoImage = trim($__env->yieldContent('og_image')) ?: asset('cozastore/images/slide-01.jpg');
     $seoType = trim($__env->yieldContent('og_type')) ?: 'website';
     $seoLocales = array_keys(config('laravellocalization.supportedLocales', ['ar' => [], 'en' => []]));
+    $seoCanonical = trim($__env->yieldContent('canonical')) ?: url()->current();
+    // Account, cart and sign-in pages are private or have nothing to rank;
+    // keep them out of search results but let crawlers follow their links.
+    $seoNoindex = trim($__env->yieldContent('noindex')) !== '' || request()->routeIs(
+        'login', 'register', 'forgot-password', 'password.reset', 'email.verify', 'staff.welcome',
+        'cart.*', 'checkout.*', 'shipping.*', 'order.*', 'myaccount*', 'wishlist.*', 'tracking.*'
+    );
 @endphp
 <title>{{ $seoTitle }}</title>
 <meta name="description" content="{{ $seoDescription }}">
-<link rel="canonical" href="{{ url()->current() }}">
+@if ($seoNoindex)
+<meta name="robots" content="noindex, follow">
+@endif
+<link rel="canonical" href="{{ $seoCanonical }}">
 @foreach ($seoLocales as $seoLocale)
 <link rel="alternate" hreflang="{{ $seoLocale }}" href="{{ \Mcamara\LaravelLocalization\Facades\LaravelLocalization::getLocalizedURL($seoLocale, null, [], true) }}">
 @endforeach
@@ -18,7 +28,7 @@
 <meta property="og:type" content="{{ $seoType }}">
 <meta property="og:title" content="{{ $seoTitle }}">
 <meta property="og:description" content="{{ $seoDescription }}">
-<meta property="og:url" content="{{ url()->current() }}">
+<meta property="og:url" content="{{ $seoCanonical }}">
 <meta property="og:image" content="{{ $seoImage }}">
 <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_SA' : 'en_US' }}">
 <meta name="twitter:card" content="summary_large_image">

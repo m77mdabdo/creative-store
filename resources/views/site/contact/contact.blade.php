@@ -9,9 +9,9 @@
 
     <section class="bg-img1 txt-center p-lr-15 p-tb-92"
         style="background-image: url('{{ asset('cozastore/images/bg-01.jpg') }}');">
-        <h2 class="ltext-105 cl0 txt-center">
+        <h1 class="ltext-105 cl0 txt-center">
             {{ $content['hero_title'] ?? __('site.contact') }}
-        </h2>
+        </h1>
     </section>
 
     <section class="bg0 p-t-104 p-b-116">

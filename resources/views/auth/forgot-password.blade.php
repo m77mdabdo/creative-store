@@ -1,4 +1,4 @@
-@include('auth.app.head')
+@include('auth.app.head', ['pageTitle' => __('site.forgot_password_title')])
 
 <link rel="stylesheet" href="{{ versioned_asset('css/site/auth-forgot-password.css') }}">
 

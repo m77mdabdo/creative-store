@@ -186,9 +186,9 @@
     <div class="container">
 
         <div class="products-heading">
-            <h3 class="ltext-103">
-                {{ __('site.product_overview') }}
-            </h3>
+            <h1 class="ltext-103">
+                {{ __('site.home_heading') }}
+            </h1>
 
             <p class="products-subtitle">
                 {{ __('site.browse_our_latest_products') }}

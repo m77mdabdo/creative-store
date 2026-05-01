@@ -4,7 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('site.register') }} | Creative Store</title>
+    <meta name="robots" content="noindex, follow">
+    <title>{{ __('site.register') }} | {{ config('app.name') }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
