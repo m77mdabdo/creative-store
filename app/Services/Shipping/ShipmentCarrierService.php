@@ -119,6 +119,13 @@ class ShipmentCarrierService
         return 'shipping-labels/' . preg_replace('/[^A-Za-z0-9_-]/', '', $trackingNumber) . '.pdf';
     }
 
+    /** Whether the carrier label PDF was saved for this shipment. */
+    public function hasLabel(Shipment $shipment): bool
+    {
+        return filled($shipment->tracking_number)
+            && Storage::disk('local')->exists($this->labelPath($shipment->tracking_number));
+    }
+
     private function log(Shipment $shipment, string $status, string $carrierStatus, ?string $location, $at): void
     {
         ShipmentTrackingLog::create([

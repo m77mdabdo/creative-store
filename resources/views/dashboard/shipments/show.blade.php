@@ -20,9 +20,11 @@
                             </button>
                         </form>
                     @elseif ($shipment->tracking_number)
-                        <a href="{{ route('dashboard.shipments.label', $shipment) }}" class="btn btn-outline-dark">
-                            <i class="fas fa-print mr-1"></i> {{ __('Shipping label') }}
-                        </a>
+                        @if ($hasLabel ?? false)
+                            <a href="{{ route('dashboard.shipments.label', $shipment) }}" class="btn btn-outline-dark">
+                                <i class="fas fa-print mr-1"></i> {{ __('Shipping label') }}
+                            </a>
+                        @endif
                         @if ($shipment->status !== 'delivered')
                             <form method="POST" action="{{ route('dashboard.shipments.sync', $shipment) }}" class="d-inline">
                                 @csrf

@@ -34,14 +34,16 @@ class ShipmentCarrierController extends Controller
         return back()->with('success', trans_choice('{0} Tracking is up to date.|{1} 1 new tracking update.|[2,*] :count new tracking updates.', $new, ['count' => $new]));
     }
 
-    public function label(Shipment $shipment): StreamedResponse
+    public function label(Shipment $shipment): StreamedResponse|RedirectResponse
     {
-        abort_unless($shipment->tracking_number, 404);
+        // A tracking number typed in by hand has no carrier label behind it.
+        if (! $this->carriers->hasLabel($shipment)) {
+            return back()->with('error', __('No shipping label was saved for this shipment. Create the waybill with the carrier to get one.'));
+        }
 
-        $path = $this->carriers->labelPath($shipment->tracking_number);
-
-        abort_unless(Storage::disk('local')->exists($path), 404);
-
-        return Storage::disk('local')->download($path, 'label-' . $shipment->tracking_number . '.pdf');
+        return Storage::disk('local')->download(
+            $this->carriers->labelPath($shipment->tracking_number),
+            'label-' . $shipment->tracking_number . '.pdf',
+        );
     }
 }

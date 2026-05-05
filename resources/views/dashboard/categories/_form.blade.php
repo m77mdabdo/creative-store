@@ -2,7 +2,7 @@
     <div class="col-md-8">
         <div class="card card-outline card-primary">
             <div class="card-header">
-                <h3 class="card-title">{{ __('dashboard.categories') }} - {{ __('dashboard.name') }} & {{ __('dashboard.description') }}</h3>
+                <h3 class="card-title">{{ __('Categories') }} - {{ __('Name') }} &amp; {{ __('Description') }}</h3>
             </div>
 
             <div class="card-body">
@@ -186,7 +186,7 @@
 
             <div class="card-footer">
                 <button type="submit" class="btn btn-success btn-block">
-                    <i class="fas fa-save mr-1"></i> {{ __('dashboard.save') }}
+                    <i class="fas fa-save mr-1"></i> {{ __('Save') }}
                 </button>
             </div>
         </div>

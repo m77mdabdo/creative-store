@@ -1370,5 +1370,12 @@
     "This shipment already has a waybill.": "This shipment already has a waybill.",
     "{0} Tracking is up to date.|{1} 1 new tracking update.|[2,*] :count new tracking updates.": "{0} Tracking is up to date.|{1} 1 new tracking update.|[2,*] :count new tracking updates.",
     "This product is out of stock.": "This product is out of stock.",
-    "For products without variants. Leave empty to sell without a stock limit.": "For products without variants. Leave empty to sell without a stock limit."
+    "For products without variants. Leave empty to sell without a stock limit.": "For products without variants. Leave empty to sell without a stock limit.",
+    "payments.export": "Export payments",
+    "payments.sync": "Sync payments with the gateway",
+    "Uat View": "View acceptance tests",
+    "Uat Create": "Create acceptance tests",
+    "Uat Edit": "Edit acceptance tests",
+    "Uat Delete": "Delete acceptance tests",
+    "No shipping label was saved for this shipment. Create the waybill with the carrier to get one.": "No shipping label was saved for this shipment. Create the waybill with the carrier to get one."
 }

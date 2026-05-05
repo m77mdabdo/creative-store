@@ -7,11 +7,12 @@ use App\Http\Requests\Dashboard\Shipment\StoreShipmentRequest;
 use App\Http\Requests\Dashboard\Shipment\UpdateShipmentRequest;
 use App\Models\Order;
 use App\Models\Shipment;
+use App\Models\ShipmentTrackingLog;
 use App\Models\ShippingMethod;
+use App\Services\Shipping\ShipmentCarrierService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use App\Models\ShipmentTrackingLog;
 
 class ShipmentController extends Controller
 {
@@ -121,7 +122,7 @@ class ShipmentController extends Controller
             ->with('success', __('Shipment created successfully.'));
     }
 
-    public function show(Shipment $shipment): View
+    public function show(Shipment $shipment, ShipmentCarrierService $carriers): View
     {
         $shipment->load([
             'order.user:id,name,email,phone',
@@ -131,7 +132,9 @@ class ShipmentController extends Controller
              'deliveryAttempts',
         ]);
 
-        return view('dashboard.shipments.show', compact('shipment'));
+        $hasLabel = $carriers->hasLabel($shipment);
+
+        return view('dashboard.shipments.show', compact('shipment', 'hasLabel'));
     }
 
     public function edit(Shipment $shipment): View

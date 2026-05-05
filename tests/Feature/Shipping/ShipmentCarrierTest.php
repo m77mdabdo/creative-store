@@ -65,4 +65,37 @@ class ShipmentCarrierTest extends TestCase
     {
         $this->artisan('shipments:sync')->assertSuccessful();
     }
+
+    public function test_the_label_button_shows_only_when_a_label_exists(): void
+    {
+        Storage::fake('local');
+        $this->seed(\Database\Seeders\AclSeeder::class);
+        $owner = \App\Models\User::factory()->create();
+        $owner->assignRole('owner');
+
+        $manual = $this->pendingShipment();
+        $manual->update(['tracking_number' => 'MANUAL123', 'status' => Shipment::STATUS_SHIPPED]);
+
+        $this->actingAs($owner)
+            ->get(route('dashboard.shipments.show', $manual))
+            ->assertOk()
+            ->assertDontSee(route('dashboard.shipments.label', $manual));
+
+        $this->actingAs($owner)
+            ->from(route('dashboard.shipments.show', $manual))
+            ->get(route('dashboard.shipments.label', $manual))
+            ->assertRedirect(route('dashboard.shipments.show', $manual))
+            ->assertSessionHas('error');
+
+        $booked = app(ShipmentCarrierService::class)->book($this->pendingShipment());
+
+        $this->actingAs($owner)
+            ->get(route('dashboard.shipments.show', $booked))
+            ->assertSee(route('dashboard.shipments.label', $booked));
+
+        $this->actingAs($owner)
+            ->get(route('dashboard.shipments.label', $booked))
+            ->assertOk()
+            ->assertDownload('label-' . $booked->tracking_number . '.pdf');
+    }
 }
