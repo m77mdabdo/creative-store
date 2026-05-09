@@ -61,7 +61,9 @@ return [
     'add_to_wishlist' => 'أضف إلى المفضلة',
     'facebook' => 'فيسبوك',
     'twitter' => 'تويتر',
-    'google_plus' => 'جوجل بلس',
+    'share_whatsapp' => 'مشاركة عبر واتساب',
+    'share_x' => 'مشاركة على X',
+    'share_facebook' => 'مشاركة على فيسبوك',
 
     'wishlist_added' => 'تمت إضافته إلى المفضلة!',
     'cart_added' => 'تمت إضافته إلى السلة!',

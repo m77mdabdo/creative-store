@@ -62,7 +62,7 @@
 
                             <img class="how-pos4 pointer-none"
                                 src="{{ asset('cozastore/images/icons/icon-email.png') }}"
-                                alt="ICON" loading="lazy" decoding="async">
+                                alt="" aria-hidden="true" loading="lazy" decoding="async">
                         </div>
 
                         <div class="bor8 m-b-20">

@@ -552,7 +552,9 @@ class ProductController extends Controller
                 'path'       => $path,
                 'url'        => $url,
                 'thumb'      => $url,
-                'alt'        => $img->alt_text ?: $productName,
+                // Stored alt texts are written in English; other languages use
+                // the translated product name so the alt matches the page.
+                'alt'        => (app()->getLocale() === 'en' && $img->alt_text) ? $img->alt_text : $productName,
                 'is_primary' => (bool) ($img->is_primary ?? false),
                 'sort_order' => (int) ($img->sort_order ?? 0),
             ];

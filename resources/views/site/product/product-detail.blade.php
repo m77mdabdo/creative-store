@@ -343,26 +343,36 @@
 
                                     <button type="submit" class="wishlist-circle-btn">
                                         @if($wishlistExists)
-                                            <img src="{{ asset('cozastore/images/icons/icon-heart-02.png') }}" alt="wishlist" loading="lazy" decoding="async">
+                                            <img src="{{ asset('cozastore/images/icons/icon-heart-02.png') }}" alt="{{ __('site.wishlist') }}" loading="lazy" decoding="async">
                                         @else
-                                            <img src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" alt="wishlist" loading="lazy" decoding="async">
+                                            <img src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" alt="{{ __('site.wishlist') }}" loading="lazy" decoding="async">
                                         @endif
                                     </button>
                                 </form>
                             @else
                                 <a href="{{ route('login') }}" class="wishlist-circle-btn">
-                                    <img src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" alt="wishlist" loading="lazy" decoding="async">
+                                    <img src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" alt="{{ __('site.wishlist') }}" loading="lazy" decoding="async">
                                 </a>
                             @endauth
 
-                            <a href="#" class="tooltip100" data-tooltip="{{ __('site.facebook') }}">
-                                <i class="fa fa-facebook"></i>
+                            @php
+                                $shareUrl = urlencode(url()->current());
+                                $shareText = urlencode($productName);
+                            @endphp
+                            <a href="https://wa.me/?text={{ $shareText }}%20{{ $shareUrl }}" class="tooltip100"
+                               data-tooltip="{{ __('site.share_whatsapp') }}" aria-label="{{ __('site.share_whatsapp') }}"
+                               target="_blank" rel="noopener noreferrer">
+                                <i class="fa fa-whatsapp" aria-hidden="true"></i>
                             </a>
-                            <a href="#" class="tooltip100" data-tooltip="{{ __('site.twitter') }}">
-                                <i class="fa fa-twitter"></i>
+                            <a href="https://x.com/intent/post?url={{ $shareUrl }}&amp;text={{ $shareText }}" class="tooltip100"
+                               data-tooltip="{{ __('site.share_x') }}" aria-label="{{ __('site.share_x') }}"
+                               target="_blank" rel="noopener noreferrer">
+                                <i class="fa fa-twitter" aria-hidden="true"></i>
                             </a>
-                            <a href="#" class="tooltip100" data-tooltip="{{ __('site.google_plus') }}">
-                                <i class="fa fa-google-plus"></i>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" class="tooltip100"
+                               data-tooltip="{{ __('site.share_facebook') }}" aria-label="{{ __('site.share_facebook') }}"
+                               target="_blank" rel="noopener noreferrer">
+                                <i class="fa fa-facebook" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
@@ -617,9 +627,9 @@
                                 <div class="block2-txt-child2 flex-r p-t-3">
                                     <a href="#" class="btn-addwish-b2 dis-block pos-relative js-addwish-b2">
                                         <img class="icon-heart1 dis-block trans-04"
-                                             src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" alt="ICON" loading="lazy" decoding="async">
+                                             src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" alt="{{ __('site.wishlist') }}" loading="lazy" decoding="async">
                                         <img class="icon-heart2 dis-block trans-04 ab-t-l"
-                                             src="{{ asset('cozastore/images/icons/icon-heart-02.png') }}" alt="ICON" loading="lazy" decoding="async">
+                                             src="{{ asset('cozastore/images/icons/icon-heart-02.png') }}" alt="{{ __('site.wishlist') }}" loading="lazy" decoding="async">
                                     </a>
                                 </div>
                             </div>

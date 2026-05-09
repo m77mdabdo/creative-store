@@ -393,15 +393,15 @@
 
                                                 <button type="submit" style="background:none;border:none;padding:0;cursor:pointer">
                                                     @if ($wishlistExists)
-                                                        <img src="{{ asset('cozastore/images/icons/icon-heart-02.png') }}" style="width:20px" alt="wishlist" loading="lazy" decoding="async">
+                                                        <img src="{{ asset('cozastore/images/icons/icon-heart-02.png') }}" style="width:20px" alt="{{ __('site.wishlist') }}" loading="lazy" decoding="async">
                                                     @else
-                                                        <img src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" style="width:20px" alt="wishlist" loading="lazy" decoding="async">
+                                                        <img src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" style="width:20px" alt="{{ __('site.wishlist') }}" loading="lazy" decoding="async">
                                                     @endif
                                                 </button>
                                             </form>
                                         @else
                                             <a href="{{ route('login') }}">
-                                                <img src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" style="width:20px" alt="wishlist" loading="lazy" decoding="async">
+                                                <img src="{{ asset('cozastore/images/icons/icon-heart-01.png') }}" style="width:20px" alt="{{ __('site.wishlist') }}" loading="lazy" decoding="async">
                                             </a>
                                         @endauth
                                     </div>

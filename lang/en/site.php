@@ -61,7 +61,9 @@ return [
     'add_to_wishlist' => 'Add to Wishlist',
     'facebook' => 'Facebook',
     'twitter' => 'Twitter',
-    'google_plus' => 'Google Plus',
+    'share_whatsapp' => 'Share on WhatsApp',
+    'share_x' => 'Share on X',
+    'share_facebook' => 'Share on Facebook',
 
     'wishlist_added' => 'Added to wishlist!',
     'cart_added' => 'Added to cart!',
