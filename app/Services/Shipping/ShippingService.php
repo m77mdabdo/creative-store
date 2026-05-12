@@ -58,6 +58,7 @@ public function availableOptions(Address $address, array $cart): array
 
     $cityAliases = array_unique(array_filter([
         $city,
+        ucwords(strtolower($city)),
         $this->normalizeCity($city),
     ]));
 
@@ -144,9 +145,11 @@ private function normalizeCountry(?string $country): ?string
 {
     $country = trim((string) $country);
 
-    return match ($country) {
-        'السعودية', 'المملكة العربية السعودية', 'KSA' => 'Saudi Arabia',
-        'Saudi Arabia', 'Kingdom of Saudi Arabia' => 'Saudi Arabia',
+    // Customers type the country by hand: accept the usual spellings and
+    // codes in either language and any letter case.
+    return match (mb_strtolower(preg_replace('/\s+/u', ' ', $country))) {
+        'السعودية', 'السعوديه', 'المملكة العربية السعودية', 'المملكه العربيه السعوديه', 'المملكة',
+        'sa', 'ksa', 'saudi', 'saudi arabia', 'kingdom of saudi arabia', 'the kingdom of saudi arabia' => 'Saudi Arabia',
         default => $country,
     };
 }
@@ -154,8 +157,10 @@ private function normalizeCountry(?string $country): ?string
 private function normalizeCity(?string $city): ?string
 {
     $city = trim((string) $city);
+    $latin = preg_match('/^[\x20-\x7E]+$/', $city) === 1;
 
-    return match ($city) {
+    // English city names are matched in any letter case.
+    return match ($latin ? ucwords(strtolower($city)) : $city) {
         'الرياض' => 'Riyadh',
         'Riyadh' => 'الرياض',
 
