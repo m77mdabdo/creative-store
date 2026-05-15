@@ -52,7 +52,7 @@
 <link rel="stylesheet" href="{{ asset('cozastore/vendor/MagnificPopup/magnific-popup.css') }}">
 <link rel="stylesheet" href="{{ asset('cozastore/vendor/perfect-scrollbar/perfect-scrollbar.css') }}">
 <link rel="stylesheet" href="{{ asset('cozastore/css/util.css') }}">
-<link rel="stylesheet" href="{{ asset('cozastore/css/main.css') }}">
+<link rel="stylesheet" href="{{ versioned_asset('cozastore/css/main.css') }}">
 <link rel="stylesheet" href="{{ versioned_asset('css/site/tokens.css') }}">
 <link rel="stylesheet" href="{{ versioned_asset('css/site/base.css') }}">
 <link rel="stylesheet" href="{{ versioned_asset('css/site/site-app-head-1.css') }}">

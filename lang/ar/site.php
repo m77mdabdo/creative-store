@@ -551,7 +551,7 @@ return [
     'trust_support_title' => 'خدمة عملاء',
     'trust_support_text' => 'نرد عليك بسرعة',
     'shop_by_category' => 'تسوق حسب القسم',
-    'shop_by_category_text' => 'اختر القسم اللي يناسبك',
+    'shop_by_category_text' => 'اختر القسم الذي يناسبك',
     'products_count' => '{0} لا توجد منتجات|{1} منتج واحد|{2} منتجان|[3,10] :count منتجات|[11,*] :count منتج',
     'featured_products' => 'منتجات مختارة',
     'featured_products_text' => 'أحدث القطع المميزة في المتجر',

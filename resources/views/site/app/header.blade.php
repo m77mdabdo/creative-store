@@ -6,7 +6,7 @@
 
 <div class="mobile-menu-drawer js-mobile-drawer">
     <div class="mobile-drawer-header">
-        <img src="{{ asset('cozastore/images/icons/logo-01.png') }}" alt="Logo" style="width:80px;">
+        <img src="{{ asset('cozastore/images/icons/logo-01.png') }}" alt="{{ config('app.name') }}" style="width:80px;">
         <button class="mobile-drawer-close js-close-mobile-menu" type="button">
             <i class="zmdi zmdi-close"></i>
         </button>

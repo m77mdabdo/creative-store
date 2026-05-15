@@ -48,7 +48,7 @@ return [
 'login_to_review' => 'سجل الدخول لكتابة تقييم',
 'related_products' => 'منتجات مشابهة',
 'no_related_products' => 'لا يوجد منتجات مشابهة',
-'enter_coupon' => 'ادخل كود الخصم',
+'enter_coupon' => 'أدخل كود الخصم',
 'apply_coupon' => 'تطبيق الكود',
 
 'search_results_for' => 'نتائج البحث عن',
