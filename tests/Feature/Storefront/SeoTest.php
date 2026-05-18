@@ -60,6 +60,9 @@ class SeoTest extends TestCase
 
     public function test_private_pages_are_not_indexed(): void
     {
+        // The register page loads the Vite bundle, which CI does not build.
+        $this->withoutVite();
+
         $this->get(route('login'))->assertOk()->assertSee('noindex, follow', false);
         $this->get(route('register'))->assertOk()->assertSee('noindex, follow', false);
         $this->get(route('forgot-password'))->assertOk()->assertSee('noindex, follow', false)->assertSee('<title>', false);
